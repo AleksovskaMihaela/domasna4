@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+$(document).ready(function(){
+  $("#ime, #prezime").on("keyup", function() {
+
+    var ime = $("#ime").val().toLowerCase();
+    var prezime = $("#prezime").val().toLowerCase();
+
+    $("#myTable tr").filter(function() {
+
+      var first = $(this).find("td").eq(0).text().toLowerCase();
+      var last = $(this).find("td").eq(1).text().toLowerCase();
+
+      $(this).toggle(first.indexOf(ime) > -1 &&
+                     last.indexOf(prezime) > -1);
+    });
+  });
+});
+</script>
+
+<style>
+table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: #dddddd;
+}
+</style>
+</head>
+<body>
+
+<h2>Filterable Table</h2>
+
+<p>Search the table by first name or last name:</p>
+
+<input id="ime" type="text" placeholder="Search Firstname..">
+<input id="prezime" type="text" placeholder="Search Lastname..">
+
+<br><br>
+
+<table>
+  <thead>
+  <tr>
+    <th>Firstname</th>
+    <th>Lastname</th>
+    <th>Email</th>
+  </tr>
+  </thead>
+
+  <tbody id="myTable">
+  <tr>
+    <td>John</td>
+    <td>Doe</td>
+    <td>john@example.com</td>
+  </tr>
+  <tr>
+    <td>Mary</td>
+    <td>Moe</td>
+    <td>mary@mail.com</td>
+  </tr>
+  <tr>
+    <td>July</td>
+    <td>Dooley</td>
+    <td>july@greatstuff.com</td>
+  </tr>
+  <tr>
+    <td>Anja</td>
+    <td>Ravendale</td>
+    <td>a_r@test.com</td>
+  </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
